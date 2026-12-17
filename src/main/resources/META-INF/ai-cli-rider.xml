@@ -1,0 +1,8 @@
+<idea-plugin>
+    <actions>
+        <reference ref="org.xutil.aicli.AskAiCliPopupGroup">
+            <add-to-group group-id="SolutionExplorerPopupMenu" anchor="last"/>
+            <add-to-group group-id="Rider.UnitTesting.SessionPopup" anchor="last"/>
+        </reference>
+    </actions>
+</idea-plugin>

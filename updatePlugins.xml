@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugins>
+    <plugin id="org.xutil.aicli"
+            url="https://github.com/Neo-The-Wan/AiCliAssistant/releases/download/v1.0.0/AiCliAssistant_1.0.0.zip"
+            version="1.0.0">
+        <name>AI CLI Assistant</name>
+        <description><![CDATA[
+            <p>
+                Runs the <a href="https://github.com/google-antigravity/antigravity-cli">Antigravity CLI</a> (<code>agy</code>) or
+                <a href="https://github.com/github/copilot-cli">Copilot CLI</a> (<code>copilot</code>)
+                in an IDE-embedded terminal (IntelliJ IDEA, Rider, PhpStorm, WebStorm, PyCharm, GoLand, etc.)
+                and feeds it live interactive context over a local Bearer-authenticated Streamable HTTP MCP
+                server, complementing JetBrains' built-in MCP server.
+            </p>
+            <p>
+                <b>Independent third-party plugin &mdash; not Google's or GitHub's official IDE agent
+                extension.</b> Runs the <code>agy</code> or <code>copilot</code> <b>CLI</b> directly in an
+                IDE terminal on IntelliJ Platform 2026.3 (<code>263.*</code>) with no JetBrains AI dependency.
+            </p>
+            <h3>Key features</h3>
+            <ul>
+                <li><b>Open AI CLI</b> toolbar split button (and <em>Find Action</em> / Keymap actions) &mdash; opens or focuses the live <em>AI CLI</em> terminal tab for the default backend (with dropdown actions to launch <code>agy</code> or <code>copilot</code> directly or switch the default), automatically registering the plugin's MCP server in <code>~/.gemini/config/mcp_config.json</code> (<code>agy</code>) and <code>~/.copilot/mcp-config.json</code> (<code>copilot</code>) and syncing JetBrains' built-in MCP server port when enabled.</li>
+                <li><b>Ask AI CLI</b> context submenu &amp; prompt dialog &mdash; available from editors (including Diffs), Project View / Rider Solution Explorer, Commit/Changes &amp; Git Log / Compare Branches, and Build/Run/Test consoles &amp; trees (including Rider <em>Unit Tests</em>). Send one-click presets (<em>Document</em>, <em>Explain</em>, <em>Fix</em>, <em>Review</em>, <em>Simplify</em>, <em>Test</em>) or a custom prompt (with an optional per-prompt CLI selector) straight into the active CLI session.</li>
+            </ul>
+            <h3>Exposed MCP tools</h3>
+            <p>All tools accept an optional <code>project_path</code> parameter when multiple projects are open:</p>
+            <ul>
+                <li><code>ide_find_references</code> &mdash; finds typed semantic usages across the project (excluding comments and text false positives) for a symbol at <code>file_path:line:column</code> or <code>symbol_name</code> (<code>Class.member</code> supported), with optional <code>path_prefix</code>, <code>scope</code> (<code>all</code>, <code>production</code>, <code>tests</code>), and <code>max_results</code> filters.</li>
+                <li><code>ide_get_active_editor</code> &mdash; live metadata, cursor/multi-caret, selection, problem counts, and in-memory content (including Diff/multi-pane and non-text tabs) for the active or specified open tab.</li>
+                <li><code>ide_get_editor_problems</code> &mdash; live in-memory errors, warnings, weak warnings, and quick-fix names in the active, specified open, or all open tabs.</li>
+                <li><code>ide_get_file_symbols</code> &mdash; returns a lightweight structural outline (classes, methods, fields, and line numbers without bodies) for an open or closed file.</li>
+                <li><code>ide_get_ide_status</code> &mdash; IDE indexing state (<code>dumb_mode</code>), active background tasks, and recent IDE notifications.</li>
+                <li><code>ide_get_implementations</code> &mdash; finds concrete implementations, subclasses, or overrides across the project for a symbol at <code>file_path:line:column</code> or <code>symbol_name</code>, with optional <code>path_prefix</code>, <code>scope</code>, and <code>max_results</code> filters.</li>
+                <li><code>ide_get_last_build_output</code> &mdash; build tree diagnostics and trailing or regex-filtered console output from the latest Build/Sync tab.</li>
+                <li><code>ide_get_last_run_output</code> &mdash; status/exit code (omitted on Rider Unit Tests), test/run tree, and trailing or regex-filtered console output from Run/Debug/Test or Rider Unit Tests tabs.</li>
+                <li><code>ide_get_open_editors</code> &mdash; open editor tabs with <code>[active]</code> marker, language, unsaved state, cursor position, and non-text tab info.</li>
+                <li><code>ide_get_project_selection</code> &mdash; selected files, VCS statuses, Commit checked files &amp; draft message, or tool-window selection in Project View / Solution Explorer, Commit, Git, Structure, Bookmarks, Find, or Problems.</li>
+                <li><code>ide_get_vcs_diff</code> &mdash; returns a bounded unified diff from the active Diff editor, selected VCS changes, Commit checked files, a changelist, or working-tree changes.</li>
+                <li><code>ide_go_to_definition</code> &mdash; resolves declaration/definition location(s) for a symbol at <code>file_path:line:column</code> or <code>symbol_name</code> without opening a tab.</li>
+                <li><code>ide_navigate_to</code> &mdash; opens a file (refreshing VFS if needed), unfolds folds, and moves the caret or highlights a line/column range.</li>
+                <li><code>ide_refresh_files</code> &mdash; synchronizes the IDE VFS with disk for the project root or specified paths.</li>
+                <li><code>ide_save_all</code> &mdash; saves modified IDE buffers to disk before running CLI builds, tests, or git commands.</li>
+            </ul>
+            <h3>Configuration</h3>
+            <p>
+                Configure the default CLI backend (<code>agy</code> or <code>copilot</code>), executable paths (auto-detected
+                or explicit), tab reuse, auto-approve mode (off by default), response language (<code>Auto</code>,
+                <code>Dutch</code>, <code>English</code>, <code>French</code>, or <code>German</code>), built-in
+                MCP config sync, and reflection compatibility checks under
+                <strong>Settings &rarr; Tools &rarr; AI CLI Assistant</strong>, and bind optional shortcuts in
+                <strong>Settings &rarr; Keymap</strong>.
+            </p>
+        ]]></description>
+        <change-notes><![CDATA[
+            <h3>1.0.0</h3>
+            <ul>
+                <li>Initial release for IntelliJ Platform 2026.3 (<code>263.*</code>, Java 25).</li>
+                <li>Integrates Antigravity CLI (<code>agy</code>) and Copilot CLI (<code>copilot</code>) via a Bearer-authenticated Streamable HTTP MCP server exposing 15 live IDE tools (context, diagnostics, VFS, VCS diff, and PSI symbol navigation).</li>
+                <li>Adds automatic built-in JetBrains MCP sync, IDE-scoped response language settings, <em>Open AI CLI</em> / <em>Ask AI CLI</em> toolbar &amp; context-menu actions, and compatibility diagnostics in Settings.</li>
+            </ul>
+        ]]></change-notes>
+        <vendor email="gilles.remy.007@gmail.com" url="https://github.com/Neo-The-Wan/AiCliAssistant">Neo-The-Wan</vendor>
+        <idea-version since-build="263" until-build="263.*"/>
+    </plugin>
+</plugins>
