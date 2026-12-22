@@ -1,0 +1,14 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService
+                serviceInterface="org.xutil.aicli.vcs.VcsPlatformBridge"
+                serviceImplementation="org.xutil.aicli.vcs.VcsPlatformBridgeImpl"/>
+    </extensions>
+    <actions>
+        <reference ref="org.xutil.aicli.AskAiCliPopupGroup">
+            <add-to-group group-id="ChangesViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="Vcs.Log.ChangesBrowser.Popup" anchor="last"/>
+            <add-to-group group-id="Vcs.Log.ContextMenu" anchor="last"/>
+        </reference>
+    </actions>
+</idea-plugin>
